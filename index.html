@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A/E Design Fee Calculator</title>
+<style>
+:root{--bg:#f6f5f1;--sf:#fff;--tx:#1d2420;--mu:#5d6a63;--bd:#d9dcd5;--ac:#1f6f5c;--ac2:#c2662d;--wr:#fff3e0;--wt:#7a4a00;--bt:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a17;--sf:#1e2521;--tx:#e8ece9;--mu:#9aa8a0;--bd:#33403a;--ac:#4fc3a1;--ac2:#e8935a;--wr:#3a2c12;--wt:#f2c879;--bt:#0b1d17;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151a17;--sf:#1e2521;--tx:#e8ece9;--mu:#9aa8a0;--bd:#33403a;--ac:#4fc3a1;--ac2:#e8935a;--wr:#3a2c12;--wt:#f2c879;--bt:#0b1d17;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1150px;margin:0 auto;padding:16px}
+h1{font:700 24px Georgia,serif;margin:4px 0}h2{font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.05em;color:var(--ac)}
+.sub{color:var(--mu);margin:0 0 14px}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px}@media(max-width:860px){.g{grid-template-columns:minmax(0,1fr)}}
+.c{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 2px}
+input,select{width:100%;padding:7px 8px;border:1px solid var(--bd);border-radius:7px;background:var(--bg);color:var(--tx);font:inherit}
+input[type=range]{padding:0}input[type=checkbox]{width:auto}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}@media(max-width:520px){.r2{grid-template-columns:minmax(0,1fr)}}
+.big{font:700 30px Georgia,serif;color:var(--ac)}.mu{color:var(--mu);font-size:12px}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:5px 6px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+td input{padding:3px 5px;width:78px}
+#mx th,#mx td{padding:4px 2px;font-size:12px}#mx td input{width:44px;padding:3px}#mx td:first-child,#mx th:first-child{white-space:normal;min-width:64px}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:6px 0}.bar div{height:100%}
+.m{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}.m .t{height:10px;border-radius:5px;background:var(--ac);min-width:2px}
+.wn{background:var(--wr);color:var(--wt);padding:8px 10px;border-radius:8px;font-size:13px;margin-top:8px}
+pre{white-space:pre-wrap;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);padding:10px;border-radius:8px;margin:0}
+button{background:var(--ac);color:var(--bt);border:0;border-radius:7px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+ul{margin:6px 0;padding-left:18px}li{margin:3px 0;font-size:13px}a{color:var(--ac)}
+@media(pointer:coarse){input:not([type=range]),select,button{min-height:44px}input[type=checkbox]{width:28px;height:28px}#mx td input{width:54px}}
+</style></head><body><div class="w">
+<h1>A/E Design Fee Calculator</h1>
+<p class="sub">Three independent fee methods, triangulated. Then split by phase and by discipline. Every number is traceable in the calculation log.</p>
+<div class="g"><div>
+
+<div class="c"><h2>1 · Project</h2>
+<div class="r2"><div><label>Currency symbol</label><input id="cur" value="$"></div>
+<div><label>Building type</label><select id="type"></select></div></div>
+<div class="r2"><div><label>Construction cost (excl. tax, fees)</label><input id="cost" type="number" min="0" value="5000000"></div>
+<div><label>Gross floor area (m²)</label><input id="area" type="number" value="3000"></div></div>
+<label>Complexity: <b id="cxl"></b></label><input id="cx" type="range" min="1" max="5" value="3">
+<div class="r2"><div><label>Work type</label><select id="ren"><option value="1">New build (×1.00)</option><option value="1.15">Renovation / fit-out (×1.15)</option><option value="1.3">Historic / restoration (×1.30)</option></select></div>
+<div><label>Market / region index</label><input id="mkt" type="number" step="0.05" value="1"></div></div></div>
+
+<div class="c"><h2>2 · Method A: Percentage of cost</h2>
+<p class="mu">Fee % = base % × complexity × size × work type × market. Base % is editable.</p>
+<label>Base total A/E fee (% of cost)</label><input id="base" type="number" step="0.1"></div>
+
+<div class="c"><h2>3 · Method B: Bottom-up (hours × multiplier)</h2>
+<div class="sc"><table id="rows"><tr><th>Role</th><th>Hours</th><th>Cost/h</th></tr></table></div>
+<button id="add" style="margin-top:6px">+ Add role</button>
+<div class="r2"><div><label>Overhead rate (% of direct labor)</label><input id="oh" type="number" value="150"></div>
+<div><label>Profit (% on top)</label><input id="pf" type="number" value="15"></div></div>
+<label>Risk contingency (%)</label><input id="rk" type="number" value="5"></div>
+
+<div class="c"><h2>4 · Method C: Unit rate</h2>
+<label>Your historical fee per m² for similar work</label><input id="uf" type="number" value="150"></div>
+
+<div class="c"><h2>5 · Which fee to use</h2>
+<select id="meth" aria-label="Which fee to use"><option value="avg">Average of the three (recommended)</option><option value="A">A · Percentage of cost</option><option value="B">B · Bottom-up</option><option value="C">C · Unit rate</option></select>
+<label>Phase split preset</label><select id="pp"></select>
+<label>Discipline split preset</label><select id="dp"></select></div>
+</div>
+
+<div>
+<div class="c"><h2>Result</h2>
+<div class="big" id="tot"></div><div class="mu" id="kp"></div>
+<div id="tri" style="margin-top:10px"></div><div id="warn"></div><div id="bm" class="mu" style="margin-top:8px"></div><div id="notes"></div></div>
+
+<div class="c"><h2>Phase × discipline distribution</h2>
+<p class="mu">Tick the phases in your contract. Edit weights; they re-normalise to 100%.</p><p class="mu" id="hint" style="display:none">Swipe the table sideways to see all columns.</p>
+<div class="sc"><table id="mx"></table></div>
+<div class="bar" id="bar"></div><div class="mu" id="leg"></div></div>
+
+<div class="c"><h2>How it was calculated</h2><pre id="log"></pre></div>
+
+<div class="c"><h2>Limitations: read before relying on it</h2><ul>
+<li><b>Base % defaults are Washington State OFM 2025–27 public-works guideline values at a $5M construction cost</b> (Schedule A 10.65%, B 9.23%, C 7.81%), a published maximum for state projects with full basic services. Private-market fees may differ. Types marked * are not listed by OFM; Schedule B is my assumption. Replace the defaults with your own project history.</li>
+<li>The size factor follows the OFM curve (tested within 0.005 points of its published table). Complexity and work-type multipliers are <b>judgement factors</b>. The 1.15 and 1.30 uplifts stay within OFM’s “up to 3 points” remodel allowance at about 9%.</li>
+<li>Phase and discipline splits are <b>rules of thumb</b>. Sources disagree: consultants’ shares range from about 26% to 35% of the total fee, structural from about 9% (Perkins example) to 18% (UK scale), and construction administration from 20% to 29%. The Mech/Elec division within MEP is my assumption.</li>
+<li><b>Phase weights ignore construction duration.</b> AIA notes the 10/25/40/5/20 rule is decades old and tends to under-fund construction administration on long projects. Budget that phase by expected staff effort, not only by percentage.</li>
+<li>Splits are uniform across phases; real MEP effort peaks in DD/CD. Adjust manually for BIM-heavy or design-build work.</li>
+<li>Additional services (surveys, geotech, models, visualisation), reimbursables, taxes and insurance are <b>not</b> included.</li>
+<li>Regulated schemes (e.g. Germany’s HOAI table values, public-agency caps such as the US federal 6% design limit) follow their own rules and are not reproduced here.</li>
+<li>Percentage fees are only as reliable as the cost estimate behind them. Re-run the tool when cost estimates change.</li></ul></div>
+
+<div class="c"><h2>Evidence base</h2><ul>
+<li>AIA Best Practices: <i>Setting Fees: What to Consider</i> (bottom-up and top-down; fee is credible when methods converge) and <i>Budgeting for the Construction Phase</i> (phase split).</li>
+<li>AIA: <i>Calculating the Architect’s Fee</i> (B101-2017, percentage of owner’s budget).</li>
+<li>RIBA: <i>How do architects calculate fees</i> (percentage, lump sum, time charge).</li>
+<li>Perkins Coie, Professional Practice lecture 2026 (consultants ≈35% of total fee; structural ±12.5%, MEP ±22% of architect fee; worked example needing 6.75% architect fee).</li>
+<li>AIA Best Practices KPIs; Architizer; Monograph (multipliers: about 2.3–3.4 architecture, 3.0–3.6 engineering; overhead rate = indirect ÷ direct labor).</li>
+<li>Washington State OFM, <i>A/E Fee Guidelines 2025–27</i>: fee formulas, fee table, phase split 18/20/31/2/27/2, multiplier 2–3.2.</li><li>ACSA conference paper on BIM (SD/DD/CD shift from 15/20/40 to 25/25/25).</li><li>Designing Buildings wiki (UK percentage scale), Archinect consultant-fee thread, <i>Architect’s Portable Handbook</i> (consultant ranges).</li><li>Wolters Kluwer / HOAI summary (fee zones, design development at 15%).</li></ul></div>
+</div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const TY=[["Warehouse / industrial",7.81],["Multi-family housing",9.23],["Retail*",9.23],["Office / commercial",9.23],["Hospitality*",9.23],["Education",9.23],["Civic / cultural",10.65],["Healthcare",10.65],["Laboratory / high-tech",10.65],["Custom single-family",9.23]];
+const CX=["Very simple ×0.80","Simple ×0.90","Average ×1.00","Complex ×1.15","Very complex ×1.30"],CXF=[.8,.9,1,1.15,1.3];
+const PH=["Schematic design","Design development","Construction docs","Bidding","Construction admin"];
+const PP={"AIA Best Practices (10/25/40/5/20)":[10,25,40,5,20],"Common practice, Perkins Coie (15/20/40/5/20)":[15,20,40,5,20],"BIM, ACSA paper (25/25/25/5/20)":[25,25,25,5,20],"WA OFM public works (18/20/31/2/29)":[18,20,31,2,29]};
+const DI=["Architecture","Structural","Mechanical","Electrical","Civil / landscape","Other specialists"];
+const DP={"Blend of sources (66 arch)":[66,13,8,6,4,3],"Perkins Coie worked example":[71,9,9,7,0,4],"UK scale and practitioner thread":[68,18,8,6,0,0],"Engineering-heavy (illustrative, unsourced)":[50,10,18,12,5,5]};
+const ROLES=[["Principal",190,95],["Architects",1100,52],["Technicians",750,38],["Engineers (all disciplines)",900,58]];
+let pw=[...Object.values(PP)[0]],inc=[1,1,1,1,1],dw=[...Object.values(DP)[0]];
+TY.forEach((t,i)=>$("type").add(new Option(t[0],i)));$("type").value=3;
+Object.keys(PP).forEach(k=>$("pp").add(new Option(k)));Object.keys(DP).forEach(k=>$("dp").add(new Option(k)));
+$("base").value=TY[3][1];
+function addRow(r){const tr=$("rows").insertRow();tr.innerHTML=`<td><input style="width:100%;min-width:130px" value="${r[0]}"></td><td><input type="number" value="${r[1]}"></td><td><input type="number" value="${r[2]}"></td>`;tr.oninput=run}
+ROLES.forEach(addRow);$("add").onclick=()=>{addRow(["New role",0,50]);run()};
+function buildMx(){let h="<tr><th>Phase</th><th>In?</th><th>Wt %</th>"+["Arch","Struct","Mech","Elec","Civil","Other"].map(d=>`<th>${d}</th>`).join("")+"<th>Total</th></tr>";
+PH.forEach((p,i)=>h+=`<tr><td>${p}</td><td><input type="checkbox" class="ic" data-i="${i}" ${inc[i]?"checked":""}></td><td><input type="number" class="pw" data-i="${i}" value="${pw[i]}"></td>${DI.map((d,j)=>`<td id="c${i}_${j}"></td>`).join("")}<td id="pt${i}"></td></tr>`);
+h+="<tr><th>Discipline wt %</th><th></th><th></th>"+DI.map((d,j)=>`<td><input type="number" class="dw" data-j="${j}" value="${dw[j]}"></td>`).join("")+"<th></th></tr><tr><th>Total</th><th></th><th></th>"+DI.map((d,j)=>`<th id="dt${j}"></th>`).join("")+"<th id='gt'></th></tr>";
+$("mx").innerHTML=h;$("mx").oninput=e=>{const c=e.target.classList;if(c.contains("ic"))inc[e.target.dataset.i]=e.target.checked?1:0;if(c.contains("pw"))pw[e.target.dataset.i]=+e.target.value||0;if(c.contains("dw"))dw[e.target.dataset.j]=+e.target.value||0;run()}}
+buildMx();
+$("pp").onchange=()=>{pw=[...PP[$("pp").value]];buildMx();run()};$("dp").onchange=()=>{dw=[...DP[$("dp").value]];buildMx();run()};
+$("type").onchange=()=>{$("base").value=TY[$("type").value][1];run()};
+const COL=["#1f6f5c","#c2662d","#3b6ea8","#b5a12c","#8a5aa8","#777"];
+function wa(s,m){const x=m/(8307/2418),a=90/(625+Math.pow(x,.38)),c=9.03/(57.3+Math.pow(x,.25))-.02;return s=="A"?a:s=="C"?c:(a+c)/2}
+function run(){
+const cu=$("cur").value,f=n=>cu+Math.round(n).toLocaleString("en-US"),rawc=+$("cost").value||0,rawa=+$("area").value||0,cost=Math.max(0,rawc),area=Math.max(0,rawa),ci=$("cx").value-1,cxf=CXF[ci];
+$("cxl").textContent=CX[ci];
+document.querySelectorAll("label").forEach(l=>{const n=l.nextElementSibling;if(n&&/INPUT|SELECT/.test(n.tagName))n.setAttribute("aria-label",l.textContent.replace(/:.*/,""))});
+[...$("rows").rows].slice(1).forEach((tr,i)=>{const x=tr.querySelectorAll("input");["Role","Hours","Cost per hour"].forEach((n,k)=>x[k].setAttribute("aria-label",n+" "+(i+1)))});
+document.querySelectorAll(".ic").forEach(e=>e.setAttribute("aria-label","Include "+PH[e.dataset.i]));document.querySelectorAll(".pw").forEach(e=>e.setAttribute("aria-label","Weight "+PH[e.dataset.i]));document.querySelectorAll(".dw").forEach(e=>e.setAttribute("aria-label","Weight "+DI[e.dataset.j]));
+const sz=Math.min(1.5,Math.max(.5,wa("B",Math.max(cost,1))/wa("B",5e6))),ren=+$("ren").value,mk=+$("mkt").value||1,base=+$("base").value||0;
+const pctEff=base*cxf*sz*ren*mk,A=cost*pctEff/100;
+let dl=0,hrs=0;[...$("rows").rows].slice(1).forEach(r=>{const i=r.querySelectorAll("input");const h=+i[1].value||0,c=+i[2].value||0;dl+=h*c;hrs+=h});
+const mult=(1+$("oh").value/100)*(1+$("pf").value/100),B=dl*mult*(1+$("rk").value/100),C=(+$("uf").value||0)*area;
+const vals={A,B,C},av=Object.values(vals).filter(v=>v>0),mean=av.reduce((a,b)=>a+b,0)/(av.length||1);
+const full=$("meth").value=="avg"?mean:vals[$("meth").value];
+const spread=av.length>1?(Math.max(...av)-Math.min(...av))/mean:0,mx=Math.max(...av,1);
+$("tri").innerHTML=[["A · % of cost",A],["B · Bottom-up",B],["C · Unit rate",C]].map(([n,v])=>`<div class="m"><span style="width:95px">${n}</span><div class="t" style="width:${v/mx*55}%"></div><b>${f(v)}</b></div>`).join("");
+$("warn").innerHTML=spread>.2?`<div class="wn">Methods differ by ${(spread*100).toFixed(0)}% of their mean. AIA guidance: a fee is credible when the methods converge. Re-check hours, base %, or unit rate before quoting.</div>`:`<div class="wn" style="background:var(--bg);color:var(--mu)">Methods agree within ${(spread*100).toFixed(0)}%, which supports the figure.</div>`;
+const pS=pw.reduce((a,b)=>a+b,0)||1,dS=dw.reduce((a,b)=>a+b,0)||1,share=pw.reduce((a,w,i)=>a+w*inc[i],0)/pS,fee=full*share;
+$("tot").textContent=f(fee);$("kp").textContent=`${(cost?fee/cost*100:0).toFixed(2)}% of cost · ${f(area?fee/area:0)}/m² · covers ${(share*100).toFixed(1)}% of full-scope fee (${f(full)})`;
+const dtot=DI.map(()=>0);let gt=0;
+PH.forEach((p,i)=>{const pf=full*pw[i]/pS*inc[i];let t=0;DI.forEach((d,j)=>{const v=pf*dw[j]/dS;$(`c${i}_${j}`).textContent=inc[i]?f(v):"–";dtot[j]+=v;t+=v});$(`pt${i}`).textContent=f(t);gt+=t});
+DI.forEach((d,j)=>$("dt"+j).textContent=f(dtot[j]));$("gt").textContent=f(gt);
+const WAS=["C","B","B","B","B","B","A","A","A","B"],ws=WAS[$("type").value],wp=wa(ws,Math.max(cost,1))*100,wf=cost*wp/100;
+$("bm").innerHTML=cost>0?`Benchmark: Washington State OFM public-works guideline (Schedule ${ws}, new build, design-bid-build): ${wp.toFixed(2)}% = ${f(wf)}. Your full-scope fee is ${Math.abs((full/wf-1)*100).toFixed(0)}% ${full>=wf?"above":"below"} it.`:"";
+const nt=[];if(cost>0&&cost<1e6)nt.push("Below 1,000,000 the WA OFM curve (size factor and benchmark) is extrapolated outside its stated range.");if(rawc<0||rawa<0)nt.push("Negative cost or area was treated as 0.");
+if($("meth").value=="avg"){[["A",A,"no construction cost"],["B",B,"no labor hours"],["C",C,"no area or unit rate"]].forEach(x=>{if(!(x[1]>0))nt.push("Method "+x[0]+" is excluded from the average ("+x[2]+").")})}else if(!(full>0))nt.push("The selected method has no usable input, so the fee is 0.");
+if(!inc.some(x=>x))nt.push("No phases are ticked, so the contract fee is 0.");
+if(pw.reduce((a,b)=>a+b,0)<=0)nt.push("Phase weights sum to 0, so the fee cannot be split by phase.");
+if(dw.reduce((a,b)=>a+b,0)<=0)nt.push("Discipline weights sum to 0, so the matrix cannot show the split. The headline fee is unaffected.");
+$("notes").innerHTML=nt.map(t=>`<div class="wn">${t}</div>`).join("");
+$("bar").innerHTML=dtot.map((v,j)=>`<div title="${DI[j]}" style="width:${gt?v/gt*100:0}%;background:${COL[j]}"></div>`).join("");
+$("leg").innerHTML=DI.map((d,j)=>`<span style="color:${COL[j]}">■</span> ${d} ${(dw[j]/dS*100).toFixed(1)}%`).join(" &nbsp; ");
+const scw=$("mx").parentElement;$("hint").style.display=scw.scrollWidth>scw.clientWidth+1?"block":"none";
+$("log").textContent=`A. PERCENTAGE METHOD
+ size factor = WA OFM curve(cost) ÷ WA OFM curve(5,000,000), clamped 0.50–1.50 = ${sz.toFixed(3)}
+ fee % = ${base}% × ${cxf} (complexity) × ${sz.toFixed(3)} × ${ren} (work) × ${mk} (market) = ${pctEff.toFixed(3)}%
+ A = ${f(cost)} × ${pctEff.toFixed(3)}% = ${f(A)}
+
+B. BOTTOM-UP
+ direct labor = Σ hours × cost rate = ${f(dl)} (${hrs.toLocaleString()} h)
+ multiplier = (1 + ${$("oh").value}% overhead) × (1 + ${$("pf").value}% profit) = ${mult.toFixed(3)}
+ B = ${f(dl)} × ${mult.toFixed(3)} × (1 + ${$("rk").value}% risk) = ${f(B)}
+
+C. UNIT RATE
+ C = ${cu}${$("uf").value}/m² × ${area} m² = ${f(C)}
+
+SELECTED FULL-SCOPE FEE = ${$("meth").value=="avg"?"mean of "+av.length+" methods":"method "+$("meth").value} = ${f(full)}
+ spread between methods = (max − min) ÷ mean = ${(spread*100).toFixed(1)}%
+
+CONTRACTED SCOPE
+ phase weights normalised to ${pS}; included share = ${(share*100).toFixed(1)}%
+ contract fee = ${f(full)} × ${(share*100).toFixed(1)}% = ${f(fee)}
+
+DISTRIBUTION
+ cell = full fee × phase weight ÷ ${pS} × discipline weight ÷ ${dS}
+ (phases not ticked contribute 0)`}
+document.querySelectorAll("input,select").forEach(e=>{if(!e.closest("#rows")&&!e.closest("#mx"))e.addEventListener("input",run)});run();
+</script></body></html>
