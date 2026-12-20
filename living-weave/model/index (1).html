@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Living Weave – Sustainability &amp; Circularity Intelligence</title>
+<meta name="claude:search" content="Visual, plain-language sustainability dashboard for a bamboo observation tower concept. A live tower illustration changes as you pick materials, height, glazing and rainwater storage, and cards explain carbon, reuse, water and cost in everyday terms. Similar to a whole-life carbon and circularity design tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f1e8;--panel:#fffdf7;--ink:#20302a;--mute:#66736c;--line:#ddd9c8;--acc:#2f6b57;--sky1:#e4efe6;--sky2:#f7f1da;--good:#2f7d4f;--bad:#b4532f;--water:#3f8fb0;--gl:#9ccbd8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121a16;--panel:#1a251f;--ink:#e8eee6;--mute:#9aaaa0;--line:#2b3a32;--acc:#7cc4a8;--sky1:#1c2c25;--sky2:#2a2a1c;--good:#74c795;--bad:#ec9170;--water:#6db7d6;--gl:#4d7f8c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121a16;--panel:#1a251f;--ink:#e8eee6;--mute:#9aaaa0;--line:#2b3a32;--acc:#7cc4a8;--sky1:#1c2c25;--sky2:#2a2a1c;--good:#74c795;--bad:#ec9170;--water:#6db7d6;--gl:#4d7f8c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+.hero{display:grid;grid-template-columns:minmax(260px,1fr) 1.1fr;gap:24px;max-width:1180px;margin:auto;padding:28px 24px 8px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+h1{font:600 46px/1.05 Georgia,"Times New Roman",serif;margin:0 0 10px;letter-spacing:-.02em}
+.lede{color:var(--mute);max-width:46ch;margin:0 0 14px}
+.legend{font-size:13px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px;max-width:52ch}
+.legend b{color:var(--ink)}
+.stage{background:linear-gradient(var(--sky1),var(--sky2));border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stage svg{width:100%;max-height:460px}
+.stage p{margin:4px 0 2px;font-size:14px;color:var(--mute)}
+.wrap{display:grid;grid-template-columns:300px 1fr;gap:20px;max-width:1180px;margin:auto;padding:16px 24px 48px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+h2{font:600 20px Georgia,serif;margin:0 0 4px}
+.sub{font-size:13px;color:var(--mute);margin:0 0 10px}
+label{display:block;margin:14px 0 2px;font-size:14px;font-weight:600}
+label b{float:right;color:var(--acc)}
+.hint{font-size:12px;color:var(--mute);margin:0 0 3px}
+select{width:100%;padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.stack{display:grid;gap:18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.tile .t{font-weight:600}
+.tile .big{font:600 34px/1 Georgia,serif}
+.tile .big small{font:13px "Segoe UI",sans-serif;color:var(--mute);margin-left:4px}
+.tile .says{font-size:14px;color:var(--mute)}
+.chip{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.chip.g{color:var(--good);border-color:var(--good)}.chip.b{color:var(--bad);border-color:var(--bad)}
+.mini{display:grid;grid-template-columns:62px 1fr;gap:4px 8px;font-size:12px;color:var(--mute);align-items:center}
+.mini i{display:block;height:9px;border-radius:5px;background:var(--line)}.mini i.n{background:var(--acc)}
+.ring{width:84px;height:84px}
+.rrow{display:flex;gap:12px;align-items:center}
+.q{font-size:11px;color:var(--mute);border:1px dashed var(--line);border-radius:10px;padding:0 7px;white-space:nowrap}
+.bar{display:grid;grid-template-columns:120px 1fr 70px;gap:8px;align-items:center;font-size:14px;margin:7px 0}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--acc);opacity:.85}
+.bar span:last-child{text-align:right;color:var(--mute)}
+.story li{margin:9px 0}.story{margin:0;padding-left:20px}
+.trade{background:var(--sky2);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:14px}
+.doms{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.doms div{border-top:3px solid var(--acc);padding-top:6px;font-size:14px}.doms div.u{border-top-style:dashed;border-color:var(--mute)}
+.doms b{display:block}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+button{font:inherit;padding:8px 14px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:20px;cursor:pointer;margin:0 6px 8px 0}
+button:hover,button:focus-visible{background:var(--acc);color:var(--panel);outline:none}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+.banner{background:var(--sky2);border-bottom:1px solid var(--line);padding:10px 24px;font-size:14px;text-align:center}
+.banner b{color:var(--bad)}
+</style></head><body>
+<div class="banner"><b>Concept prototype.</b> Figures are rough estimates from generic placeholder values, not verified product data. The tool does not yet read real model quantities. It shows how a decision-support tool would behave.</div>
+<section class="hero">
+<div><h1>Living Weave</h1>
+<p class="lede">An early exploration of a bamboo observation tower. Change a design choice and see what it does to carbon, reuse, water, durability and cost, while the decision can still change.</p><p class="lede">This is the <b>Sustainability &amp; Circularity Intelligence Dashboard</b>. Its <b>Consequence Explorer</b> explains each change. Both belong to a wider approach we call <b>Design Decision Intelligence</b>.</p>
+<p class="legend"><b>How sure are we?</b> Every number is tagged. <b>Verified</b> = product or measured data. <b>Published</b> = reliable generic data. <b>Estimated</b> = our best assumption, open to change. <b>Unknown</b> = not enough evidence yet. Right now almost everything is Estimated, because this is a concept stage tool.</p></div>
+<div class="stage"><svg id="tower" viewBox="0 0 300 400" role="img" aria-label="Illustration of the tower that updates with your choices"></svg><p id="cap"></p></div>
+</section>
+<div class="wrap">
+<aside class="stack">
+<div class="card"><h2>Your design choices</h2><p class="sub">Change anything and the results update.</p>
+<label for="mat">What is the structure made of?</label>
+<select id="mat"><option value="bamboo">Engineered bamboo</option><option value="steel">Recycled steel</option><option value="timber">Cross-laminated timber</option><option value="concrete">Reinforced concrete</option></select>
+<label for="meth">How is it built?</label>
+<select id="meth"><option value="site">Built on site</option><option value="prefab">Prefabricated panels</option><option value="modular">Dry-bolted modular kit</option></select>
+<label for="sys">What shape is the structure?</label><select id="sys"><option value="frame">Post-and-beam frame</option><option value="lattice">Woven lattice</option><option value="core">Braced core and shell</option></select>
+<label for="conn">How are the parts joined?</label><select id="conn"><option value="bolted">Bolted (can be unbolted)</option><option value="mixed">Mixed joints</option><option value="fixed">Glued or welded (permanent)</option></select>
+<label>How tall is it? <b id="oH"></b></label><input id="H" type="range" min="20" max="60" value="36">
+<label>How much of the wall is glass? <b id="oG"></b></label><input id="G" type="range" min="5" max="60" value="25">
+<label>How long should it last? <b id="oL"></b></label><input id="L" type="range" min="30" max="120" step="5" value="60">
+<label>Goal: share of parts reused later <b id="oR"></b></label><input id="R" type="range" min="0" max="95" step="5" value="70">
+<label>Rainwater tank size <b id="oS"></b></label><input id="S" type="range" min="10" max="400" step="10" value="120"></div>
+<div class="card"><h2>The site</h2><p class="sub">Placeholders until local records are added.</p>
+<label>Yearly rainfall <b id="oF"></b></label><input id="F" type="range" min="1500" max="5000" step="100" value="3200">
+<label>Carbon in the electricity grid <b id="oE"></b></label><input id="E" type="range" min="0" max="500" step="10" value="50"></div>
+</aside>
+<main class="stack">
+<div class="tiles" id="tiles"></div>
+<div class="card"><h2>What is driving the result?</h2><p class="sub">Where the building's carbon comes from over its whole life.</p><div id="bars"></div></div>
+<div class="card"><h2>Sustainability Consequence Explorer</h2><p class="sub">Each change you made, compared with the baseline on its own: what it does, what it costs you, and how sure we are.</p><ul class="story" id="why"></ul><div class="trade">Lower carbon does not automatically mean a better building. Always weigh how long it lasts, how easy it is to maintain, and whether its parts can be recovered.</div></div>
+<div class="card"><h2>Six things we look at</h2><div class="doms" id="dom"></div></div>
+<div class="card"><h2>What combination works best?</h2><p class="sub">We tried every mix of material, structure, joints and build method with your other settings. There may be no single best answer, so this shows the options that are not clearly beaten.</p><label style="font-weight:400"><input type="checkbox" id="only"> Only show combinations that reach my reuse goal</label><div id="cb"></div></div>
+<div class="card"><h2>Compare options side by side</h2><p class="sub">Load a ready-made option or save your own. Nothing is ranked for you.</p>
+<button data-p="A">Baseline</button><button data-p="B">Steel option</button><button data-p="C">Optimised bamboo</button><button id="snap">Save my current design</button>
+<div class="scroll"><table id="cmp"></table></div></div>
+<p class="note">Concept-stage estimates built on generic placeholder values, not product certificates. Biogenic carbon stored in bamboo and timber is not credited here.</p>
+</main></div>
+<script>
+const M={bamboo:{n:"engineered bamboo",col:"#8aa14a",rho:700,vol:1.3,ef:.35,ee:12,rec:.05,recov:.8,life:40,cost:3.6,maint:.012},
+steel:{n:"recycled steel",col:"#7d8a95",rho:7850,vol:.04,ef:.95,ee:14,rec:.85,recov:.95,life:100,cost:1.9,maint:.006},
+timber:{n:"timber",col:"#c19a62",rho:500,vol:1.0,ef:.45,ee:9,rec:.02,recov:.6,life:60,cost:2.0,maint:.01},
+concrete:{n:"concrete",col:"#a7a7a0",rho:2400,vol:.9,ef:.2,ee:1.2,rec:.12,recov:.25,life:80,cost:.5,maint:.005}};
+const C={site:{n:"on site",f:1,w:.08,d:.45},prefab:{n:"prefabricated",f:.88,w:.03,d:.7},modular:{n:"modular",f:.82,w:.02,d:.95}};
+const SY={frame:{n:"post-and-beam frame",v:1,d:1.05},lattice:{n:"woven lattice",v:.85,d:.95},core:{n:"braced core and shell",v:1.15,d:.85}};
+const CN={bolted:{n:"bolted joints",d:.95,l:.95,m:1.15},mixed:{n:"mixed joints",d:.6,l:1,m:1},fixed:{n:"glued or welded joints",d:.25,l:1.1,m:.85}};
+const EXP={mat:["Material","Estimated: generic carbon, density and life values. Product declarations would upgrade this to Verified."],meth:["Construction method","Estimated: waste and disassembly factors are assumptions."],sys:["Structural system","Estimated: material-use factors are rough and need engineering input."],conn:["Joints","Estimated: disassembly, life and upkeep factors are assumptions."],H:["Height","Estimated: structure is assumed to scale with height."],G:["Glass share","Estimated: generic glass and cooling values."],L:["Design life","Assumption: a design target, not a measured value."],R:["Reuse goal","Assumption: a goal. What is achievable is estimated."],S:["Rain tank","Estimated: uses a placeholder rainfall pattern."],F:["Rainfall","Placeholder: replace with local records."],E:["Grid carbon","Placeholder: replace with a published factor."]};
+const MET=[["total","carbon",-1],["idx","reuse score",1],["lcc","lifetime cost",-1],["upkeep","yearly upkeep",-1],["rel","rain-fed water",1],["life","structure life",1]];
+const MON=[2,3,5,8,12,18,22,20,15,8,3,2],MS=118,DAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+const $=i=>document.getElementById(i),ids=["mat","meth","sys","conn","H","G","L","R","S","F","E"];
+const st=()=>({mat:$("mat").value,meth:$("meth").value,sys:$("sys").value,conn:$("conn").value,H:+$("H").value,G:+$("G").value,L:+$("L").value,R:+$("R").value,S:+$("S").value,F:+$("F").value,E:+$("E").value});
+function calc(s){const m=M[s.mat],c=C[s.meth],sy=SY[s.sys],k=CN[s.conn];
+const vol=m.vol*sy.v*s.H*1.5,mass=vol*m.rho,struct=mass*m.ef*c.f*(1+c.w),found=(20+mass/1000*.8)*300;
+const fac=38*s.H*.5,facC=fac*(s.G/100*28+(1-s.G/100)*9),constr=(struct+found+facC)*.05*c.f;
+const life=m.life*k.l,reps=Math.max(0,s.L/life-1),repl=struct*reps*.6;
+const kwh=Math.max(9000+s.H*260+fac*s.G/100*7-10500,1500),op=kwh*s.E/1000*s.L;
+const stages={"Structure":struct,"Foundations":found,"Glass and façade":facC,"Construction":constr,"Replacing parts":repl,"Running the building":op};
+const total=Object.values(stages).reduce((a,b)=>a+b);
+let store=0,sup=0,dem=0,over=0,yr=0;
+for(let i=0;i<12;i++){const inf=140*s.F/1000*.85*MON[i]/MS;yr+=inf;const d=1.5*DAYS[i];dem+=d;store+=inf;const g=Math.min(store,d);sup+=g;store-=g;if(store>s.S){over+=store-s.S;store=s.S}}
+const dis=Math.min(1,(c.d+k.d)/2*sy.d),rel=sup/dem,ach=m.recov*dis,reuse=Math.min(s.R/100,ach),idx=100*(.25*m.rec+.4*reuse+.2*dis+.15*(1-c.w*4));
+const cap=mass*m.cost+found/300*280+fac*(s.G/100*420+(1-s.G/100)*150)+450000+s.S*600+s.H*9000;
+let pv=0;for(let y=1;y<=s.L;y++)pv+=cap*m.maint*k.m/Math.pow(1.035,y);
+const lcc=cap+pv+reps*mass*m.cost*.6/Math.pow(1.035,m.life);
+return{total,stages,rel,yr,over,idx,reuse,ach,gap:s.R/100-ach,lcc,cap,mass,reps,kwh,mlife:life,life,upkeep:cap*m.maint*k.m,dist:found/300}}
+const fmt=(v,d=0)=>v.toLocaleString("en",{maximumFractionDigits:d}),pct=(a,b)=>b?(a-b)/b*100:0;
+let base;
+function chip(p,good){if(Math.abs(p)<.5)return`<span class="chip">Same as baseline</span>`;const ok=p*good>0;return`<span class="chip ${ok?"g":"b"}">${p>0?"▲":"▼"} ${fmt(Math.abs(p),1)}% ${p*good>0?"better":"worse"} than baseline</span>`}
+function ring(v,col){const r=34,c=2*Math.PI*r;return`<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c*Math.min(v,100)/100} ${c}" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">${fmt(v)}</text></svg>`}
+function mini(a,b,la){const mx=Math.max(a,b)||1;return`<div class="mini"><span>Baseline</span><i style="width:${b/mx*100}%"></i><span>${la}</span><i class="n" style="width:${a/mx*100}%"></i></div>`}
+function tower(s,r){const m=M[s.mat],h=s.H/60*270,top=330-h,n=Math.max(4,Math.round(s.H/4)),bw=44,tw=28;
+let o=`<ellipse cx="150" cy="334" rx="120" ry="9" fill="var(--line)"/>`;
+for(let i=0;i<7;i++)o+=`<line x1="${30+i*40}" y1="30" x2="${24+i*40}" y2="${50+(i%3)*14}" stroke="var(--water)" stroke-width="1.5" opacity=".35" stroke-linecap="round"/>`;
+o+=`<polygon points="${150-bw},330 ${150+bw},330 ${150+tw},${top} ${150-tw},${top}" fill="${m.col}" opacity=".35" stroke="${m.col}" stroke-width="3"/>`;
+for(let i=0;i<=n;i++){const y=330-h*i/n,w=bw-(bw-tw)*i/n;o+=`<line x1="${150-w}" y1="${y}" x2="${150+w}" y2="${y}" stroke="${m.col}" stroke-width="4"/>`;
+if(i<n){const y2=330-h*(i+1)/n,w2=bw-(bw-tw)*(i+1)/n,gw=Math.max(2,(w+w2)*s.G/100*.9);o+=`<rect x="${150-gw/2}" y="${y2+3}" width="${gw}" height="${y-y2-6}" rx="2" fill="var(--gl)" opacity=".85"/>`}}
+o+=`<rect x="${150-tw-16}" y="${top-8}" width="${2*tw+32}" height="10" rx="3" fill="${m.col}"/><rect x="${150-tw-6}" y="${top-26}" width="${2*tw+12}" height="18" rx="2" fill="var(--gl)" opacity=".9"/><polygon points="${150-tw-18},${top-26} ${150+tw+18},${top-26} 150,${top-48}" fill="${m.col}"/>`;
+const tk=24+s.S/400*46,fill=Math.round(r.rel*100);
+o+=`<rect x="${150+bw+10}" y="${330-tk}" width="34" height="${tk}" rx="5" fill="var(--panel)" stroke="var(--water)" stroke-width="3"/><rect x="${150+bw+13}" y="${330-tk*r.rel+3}" width="28" height="${Math.max(0,tk*r.rel-6)}" rx="3" fill="var(--water)" opacity=".8"/><text x="${150+bw+27}" y="${330-tk-6}" text-anchor="middle" font-size="11" fill="var(--mute)">water</text>`;
+o+=`<text x="${150-bw-14}" y="${top}" text-anchor="end" font-size="13" fill="var(--mute)">${s.H} m</text>`;
+$("tower").innerHTML=o;
+$("cap").textContent=`${m.n[0].toUpperCase()+m.n.slice(1)} frame, ${C[s.meth].n} build, ${s.G}% glass, ${s.S} m³ rain tank.`}
+function render(){const s=st();["H","G","L","R","S","F","E"].forEach(k=>{const u={H:" m",G:"%",L:" years",R:"%",S:" m³",F:" mm",E:" g/kWh"}[k];$("o"+k).textContent=fmt(s[k])+u});
+const r=calc(s);if(!base)base=calc(s);
+const cy=r.total/1000/4.6;
+$("tiles").innerHTML=`<div class="tile"><div class="t">Carbon over its life <span class="q">Estimated</span></div><div class="big">${fmt(r.total/1000)}<small>tonnes CO₂e</small></div><div class="says">About ${fmt(cy)} car-years of emissions (an average car emits roughly 4.6 t a year).</div>${chip(pct(r.total,base.total),-1)}${mini(r.total,base.total,"Now")}</div>
+<div class="tile"><div class="t">Reuse and recycling <span class="q">Estimated</span></div><div class="rrow">${ring(r.idx,"var(--acc)")}<div><div class="says">Circularity score out of 100.</div></div></div><div class="says">Around ${fmt(r.reuse*10,1)} of every 10 parts could be reused later. Your goal is ${fmt(s.R/10,1)}.</div>${chip(pct(r.idx,base.idx),1)}</div>
+<div class="tile"><div class="t">Water from rain <span class="q">Estimated</span></div><div class="rrow">${ring(r.rel*100,"var(--water)")}<div><div class="says">% of water needs met by rain.</div></div></div><div class="says">The roof collects about ${fmt(r.yr)} m³ a year. ${fmt(r.over)} m³ overflows when the tank is full.</div>${chip(pct(r.rel,base.rel),1)}</div>
+<div class="tile"><div class="t">Cost over its life <span class="q">Estimated</span></div><div class="big">$${fmt(r.lcc/1e6,2)}<small>million</small></div><div class="says">$${fmt(r.cap/1e6,2)}M to build, then about $${fmt((r.lcc-r.cap)/1e6,2)}M of upkeep and replacements over ${s.L} years.</div>${chip(pct(r.lcc,base.lcc),-1)}${mini(r.lcc,base.lcc,"Now")}</div>
+<div class="tile"><div class="t">Durability and upkeep <span class="q">Estimated</span></div><div class="big">${fmt(r.life)}<small>years structure life</small></div><div class="says">Needs about $${fmt(r.upkeep/1000)}k a year in upkeep. Both the material and the joints affect how long parts last and how easy they are to repair.</div>${chip(pct(r.upkeep,base.upkeep),-1)}</div>`;
+const mx=Math.max(...Object.values(r.stages));
+$("bars").innerHTML=Object.entries(r.stages).map(([k,v])=>`<div class="bar"><span>${k}</span><i style="width:${v/mx*100}%"></i><span>${fmt(v/total(r)*100)}%</span></div>`).join("");
+const w=[],dc=pct(r.total,base.total),big=Object.entries(r.stages).sort((a,b)=>b[1]-a[1])[0][0].toLowerCase();
+w.push(Math.abs(dc)<.5?`Carbon matches the baseline. Most of it comes from ${big}.`:`Whole-life carbon is ${fmt(Math.abs(dc),1)}% ${dc>0?"higher":"lower"} than the baseline, with ${big} the biggest contributor.`);
+if(r.reps>0)w.push(`You asked for ${s.L} years, but this material is assumed to last about ${r.mlife}. That means roughly ${fmt(r.reps,1)} round(s) of replacing structure, which adds carbon and cost.`);
+if(r.gap>.02)w.push(`Your reuse goal of ${s.R}% is ambitious for this combination. About ${fmt(r.ach*100)}% looks realistic. Bolted, modular connections would help.`);
+else w.push(`Your reuse goal of ${s.R}% looks achievable with this material and build method.`);
+w.push(`Rain alone meets ${fmt(r.rel*100)}% of water needs${r.rel<.9?". A bigger tank or lower demand would close the gap.":", so the water system is well sized."}`);
+if(s.G>40)w.push("A lot of glass means better views but more embodied carbon, more cooling and higher cost. We don't yet put a value on the views.");
+const dv=(k,v)=>$(k).tagName=="SELECT"?$(k).querySelector(`option[value="${v}"]`).textContent.toLowerCase():v;
+const chg=Object.keys(EXP).filter(k=>s[k]!==P.A[k]).map(k=>{const c2=conseq(k,s);return`<li><b>${EXP[k][0]}: ${dv(k,P.A[k])} → ${dv(k,s[k])}</b><br>Consequence: ${c2.cons}<br>Trade-off: ${c2.trade}<br><span class="q">Evidence</span> ${EXP[k][1]}</li>`});
+$("why").innerHTML=(chg.length?chg.join(""):"<li>You are looking at the baseline. Change a choice on the left to see its consequences here.</li>")+w.map(x=>`<li>Overall: ${x}</li>`).join("");
+$("dom").innerHTML=[["Materials and carbon",`${fmt(r.total/1000)} t CO₂e over the whole life`],["Energy in use",`About ${fmt(r.kwh)} kWh a year, after rooftop solar`],["Water",`${fmt(r.rel*100)}% covered by rain`],["Circular material flows",`${fmt(r.reuse*100)}% of parts reusable`],["Nature and site",`Biodiversity not yet assessed. About ${fmt(r.dist)} m³ of ground excavated.`,1],["Cost and durability",`${fmt(r.life)}-year structure life, about $${fmt(r.upkeep/1000)}k a year upkeep`]].map(([a,t,u])=>`<div class="${u?"u":""}"><b>${a} <span class="q">${u?"Unknown":"Estimated"}</span></b>${t}</div>`).join("");
+tower(s,r);cmp(r);combos(s)}
+const total=r=>Object.values(r.stages).reduce((a,b)=>a+b);
+const P={A:{mat:"bamboo",meth:"prefab",sys:"frame",conn:"mixed",H:36,G:25,L:60,R:70,S:120,F:3200,E:50},B:{mat:"steel",meth:"prefab",sys:"frame",conn:"mixed",H:36,G:25,L:60,R:70,S:120,F:3200,E:50},C:{mat:"bamboo",meth:"modular",sys:"lattice",conn:"bolted",H:36,G:15,L:60,R:85,S:240,F:3200,E:50}};
+function conseq(k,s){const o=calc({...P.A,[k]:s[k]}),ch=MET.map(([f,l,g])=>[l,pct(o[f],base[f]),g]).filter(x=>Math.abs(x[1])>=1),good=ch.filter(x=>x[1]*x[2]>0),bad=ch.filter(x=>x[1]*x[2]<0),fm=x=>`${x[0]} ${x[1]>0?"+":""}${fmt(x[1])}%`;
+return{cons:ch.length?ch.map(fm).join(", "):"No measurable effect on the results.",trade:good.length&&bad.length?`Gains in ${good.map(x=>x[0]).join(" and ")} come at the cost of ${bad.map(x=>x[0]).join(" and ")}.`:bad.length?"Nothing improves in this model, so choose it only for a reason the model does not measure.":good.length?"No downside shows up in this model. That often means something is missing, so check durability and upkeep on real products.":"None measured."}}
+function combos(s){const all=[];for(const mat in M)for(const sys in SY)for(const conn in CN)for(const meth in C)all.push({mat,sys,conn,meth,r:calc({...s,mat,sys,conn,meth})});
+const L=$("only").checked?all.filter(o=>o.r.gap<=.02):all;if(!L.length){$("cb").innerHTML="<p class='sub'>No combination reaches your reuse goal with these settings. Lower the goal or change other choices.</p>";return}
+const dm=(a,b)=>b.r.total<=a.r.total&&b.r.lcc<=a.r.lcc&&b.r.idx>=a.r.idx&&(b.r.total<a.r.total||b.r.lcc<a.r.lcc||b.r.idx>a.r.idx),F=L.filter(a=>!L.some(b=>dm(a,b))).sort((a,b)=>a.r.total-b.r.total);
+const xs=L.map(o=>o.r.total),ys=L.map(o=>o.r.lcc),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),X=v=>50+(v-x0)/(x1-x0||1)*440,Y=v=>220-(v-y0)/(y1-y0||1)*190,cur=calc(s);
+let o=`<svg viewBox="0 0 520 270" style="width:100%"><line x1="50" y1="225" x2="500" y2="225" stroke="var(--line)"/><line x1="50" y1="20" x2="50" y2="225" stroke="var(--line)"/><text x="275" y="258" text-anchor="middle" font-size="12" fill="var(--mute)">Carbon over its life (lower is left)</text><text x="14" y="125" font-size="12" fill="var(--mute)" transform="rotate(-90 14 125)" text-anchor="middle">Lifetime cost (lower is down)</text>`;
+L.forEach(a=>{const f=F.includes(a);o+=`<circle cx="${X(a.r.total)}" cy="${Y(a.r.lcc)}" r="${f?5:3}" fill="${f?"var(--good)":"var(--line)"}"/>`});
+o+=`<circle cx="${X(cur.total)}" cy="${Y(cur.lcc)}" r="8" fill="none" stroke="var(--ink)" stroke-width="2"/></svg><p class="sub"><b>${F.length}</b> of ${L.length} combinations are not beaten on carbon, lifetime cost and reuse all at once (green dots). Your current design is circled.</p><div class="scroll"><table><tr><th>Combination (lowest-carbon six)</th><th>Carbon (t)</th><th>Cost ($M)</th><th>Reuse score</th><th>Upkeep ($k/yr)</th></tr>`+F.slice(0,6).map(a=>`<tr><td>${M[a.mat].n}, ${SY[a.sys].n}, ${CN[a.conn].n}, ${C[a.meth].n}</td><td>${fmt(a.r.total/1000)}</td><td>${fmt(a.r.lcc/1e6,2)}</td><td>${fmt(a.r.idx)}</td><td>${fmt(a.r.upkeep/1000)}</td></tr>`).join("")+`</table></div><p class="note">These are options worth discussing, not winners. Each gives something up compared with the others, such as upkeep, reuse or build cost.</p>`;$("cb").innerHTML=o}
+let sc={};
+function cmp(cur){const cols=[["Now",cur],...Object.entries(sc)];
+const rows=[["Carbon (t CO₂e)",r=>fmt(r.total/1000)],["Circularity score",r=>fmt(r.idx)],["Parts reusable",r=>fmt(r.reuse*100)+"%"],["Water met by rain",r=>fmt(r.rel*100)+"%"],["Cost to build ($M)",r=>fmt(r.cap/1e6,2)],["Lifetime cost ($M)",r=>fmt(r.lcc/1e6,2)],["Rounds of replacement",r=>fmt(r.reps,1)],["Structure life (years)",r=>fmt(r.life)],["Upkeep ($k a year)",r=>fmt(r.upkeep/1000)]];
+$("cmp").innerHTML="<tr><th></th>"+cols.map(c=>`<th>${c[0]}</th>`).join("")+"</tr>"+rows.map(([l,f])=>`<tr><td>${l}</td>${cols.map(c=>`<td>${f(c[1])}</td>`).join("")}</tr>`).join("")}
+function set(p){ids.forEach(i=>$(i).value=p[i]);render()}
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const k=b.dataset.p;sc[{A:"Baseline",B:"Steel option",C:"Optimised"}[k]]=calc(P[k]);set(P[k])});
+$("snap").onclick=()=>{sc["My design"]=calc(st());render()};
+ids.forEach(i=>$(i).addEventListener("input",render));$("only").addEventListener("change",render);
+base=calc(P.A);sc={"Baseline":base};set(P.A);
+</script></body></html>
