@@ -1,1 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Living Weave – City Observation Tower</title>
+<meta name="claude:search" content="Interactive 3D parametric model of a woven bamboo hourglass observation tower: four stacked bowl tiers, double-helix bamboo lattice, two panoramic window bays, planted terraces and a rain-collecting canopy on a hill above a city. Split view of concept and building with day-to-night lighting.">
+<style>
+:root{--bg:#ece8dd;--panel:#fbf9f3;--ink:#26302a;--mut:#6f7a70;--line:#d6d0c0;--acc:#2f6b4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161b18;--panel:#1e2521;--ink:#e6eadf;--mut:#8f9b91;--line:#2e3832;--acc:#7cc69f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161b18;--panel:#1e2521;--ink:#e6eadf;--mut:#8f9b91;--line:#2e3832;--acc:#7cc69f;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{display:flex;background:var(--bg);color:var(--ink);font:13px/1.4 Georgia,"Times New Roman",serif}
+#v{flex:1;min-width:0;position:relative;display:flex}
+#v canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.pane{flex:1;position:relative;pointer-events:none;border-right:1px solid var(--line);min-width:0}
+.pane h2{position:absolute;left:14px;top:10px;margin:0;font-size:18px;font-weight:600;color:#26302a;text-shadow:0 0 6px #fff9}
+.pane>p{position:absolute;left:14px;top:34px;margin:0;font-size:12px;max-width:80%;color:#3d473f;text-shadow:0 0 6px #fff9}
+#pc h2,#pc>p{color:var(--ink);text-shadow:none}
+.pane ul{position:absolute;left:12px;bottom:12px;margin:0;padding:8px 10px 8px 24px;font-size:11px;background:var(--panel);opacity:.92;border-radius:4px;max-width:88%}
+aside{width:310px;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:6px 16px 20px}
+h3{font-size:13px;margin:18px 0 6px;color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:4px}
+.row{display:block;margin:8px 0}
+.row span{display:flex;justify-content:space-between;color:var(--mut)}
+.row b{color:var(--ink);font-weight:600}
+.row input[type=range]{width:100%;accent-color:var(--acc)}
+.row.in{display:flex;justify-content:space-between;align-items:center}
+input[type=color]{background:var(--bg);border:1px solid var(--line);border-radius:4px}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pre button{font:inherit;padding:5px 9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.pre button:hover{border-color:var(--acc)}
+#met{margin-top:12px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;font-size:12px}#met b{color:var(--acc)}#met p{margin:3px 0}
+@media(max-width:720px){body{flex-direction:column}#v{flex-direction:column}.pane{border-right:0;border-bottom:1px solid var(--line)}.pane ul{display:none}aside{width:auto;height:44%;border-left:0;border-top:1px solid var(--line)}}
+</style></head>
+<body>
+<div id="v">
+<div class="pane" id="pc"><h2>Concept: the living weave</h2><p>Four stacked bowls joined by a woven bamboo hourglass</p><ul><li>Yellow: rain-collecting canopy</li><li>Pink: viewing level with two panoramic bays</li><li>Purple: planted terrace</li><li>Blue: flared glazed base and cistern</li></ul></div>
+<div class="pane" id="pr"><h2>Building: city observation tower</h2><p>A civic landmark on a hill above the city</p>
+<ul><li>Canopy funnels rain to the core and a cistern below the plinth</li><li>Double-helix bamboo weave with steel ring beams</li><li>Two bays frame the city differently</li><li>Planted terraces and a glazed public base</li></ul></div>
+</div>
+<aside><div class="pre" id="pre"></div><div id="met"></div><div id="ctl"></div></aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const D={H:60,Rc:22,Rt:19,Rp:16,Rs:12,Rw:8.5,Rb:19,wt:.6,curve:1.8,strands:34,twist:150,bias:1,dia:.35,thick:.5,rings:2,wa:100,wb:75,wrot:0,rafters:48,struts:32,core:3,rain:600,catch:5,depth:6,plants:1,people:1,city:1,bamboo:'#dcb870',time:.15,spin:1};
+let P={...D};
+const PRE={'Reference':{},'Slender':{H:84,Rc:18,Rt:15,Rp:12,Rs:9,Rw:6,Rb:15},'Tight weave':{strands:52,twist:240,dia:.25},'Wide bays':{wa:150,wb:150}};
+const C=[
+['#','Tier radii (m)'],
+['Rc','Canopy radius','r',10,40,.5],['Rt','Upper terrace radius','r',8,38,.5],['Rp','Pavilion radius','r',6,30,.5],['Rs','Shaft top radius','r',4,24,.5],['Rw','Waist radius','r',3,18,.5],['Rb','Base radius','r',8,34,.5],
+['#','Form'],
+['H','Tower height (m)','r',30,120,1],['wt','Waist position','r',.3,.85,.01],['curve','Hourglass curvature','r',1,3,.05],
+['#','Woven lattice'],
+['strands','Strands per direction','r',12,60,2],['twist','Weave twist (deg)','r',30,360,5],['bias','Weave bias','r',.5,2,.05],['dia','Member diameter (m)','r',.15,.7,.01],['thick','Thicker at base','r',0,1.5,.05],['rings','Steel ring beams','r',0,6,1],
+['#','Observation level'],
+['wa','Window A span (deg)','r',30,170,5],['wb','Window B span (deg)','r',30,170,5],['wrot','Rotate windows (deg)','r',0,180,5],
+['#','Canopy and core'],
+['rafters','Canopy rafters','r',16,96,4],['struts','Canopy struts','r',8,64,2],['core','Core radius (m)','r',1,6,.25],
+['#','Water'],
+['rain','Annual rainfall (mm)','r',200,2000,50],['catch','Extra catchment (ha)','r',0,100,1],['depth','Cistern depth (m)','r',2,12,.5],
+['#','Features and light'],
+['plants','Planting and trees','c'],['people','People for scale','c'],['city','City backdrop','c'],['bamboo','Bamboo colour','k'],['time','Time of day (0 noon, 1 night)','r',0,1,.05],['spin','Auto-rotate','c']
+];
+function ui(){
+ const p=$('#ctl');p.innerHTML='';
+ C.forEach(c=>{
+  if(c[0]=='#'){p.insertAdjacentHTML('beforeend','<h3>'+c[1]+'</h3>');return}
+  const [k,l,t]=c,row=document.createElement('label');
+  if(t=='r'){
+   row.className='row';row.innerHTML='<span>'+l+'<b>'+P[k]+'</b></span><input type="range" min="'+c[3]+'" max="'+c[4]+'" step="'+c[5]+'" value="'+P[k]+'">';
+   const i=row.querySelector('input'),b=row.querySelector('b');
+   i.oninput=()=>{P[k]=+i.value;b.textContent=P[k];build()};
+  }else{
+   row.className='row in';
+   if(t=='c'){row.innerHTML='<span>'+l+'</span><input type="checkbox"'+(P[k]?' checked':'')+'>';
+    const i=row.querySelector('input');i.onchange=()=>{P[k]=i.checked?1:0;build()}}
+   if(t=='k'){row.innerHTML='<span>'+l+'</span><input type="color" value="'+P[k]+'">';
+    const i=row.querySelector('input');i.oninput=()=>{P[k]=i.value;build()}}
+  }
+  p.appendChild(row);
+ });
+}
+Object.keys(PRE).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{P={...D,...PRE[n]};ui();build()};$('#pre').appendChild(b)});
 
+const v=$('#v'),R=new THREE.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+v.prepend(R.domElement);
+const SC=new THREE.Scene(),SR=new THREE.Scene(),cC=new THREE.PerspectiveCamera(36,1,.5,1600),cR=new THREE.PerspectiveCamera(36,1,.5,1600);
+SC.background=new THREE.Color();
+SC.add(new THREE.HemisphereLight(0xffffff,0x888070,.9));
+const k0=new THREE.DirectionalLight(0xffffff,.8);k0.position.set(40,70,30);SC.add(k0);
+const hemi=new THREE.HemisphereLight(0xcfe3ff,0x6b6a55,.8),sun=new THREE.DirectionalLight(0xfff1dc,1.2),sc=sun.shadow.camera;
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sc.left=sc.bottom=-100;sc.right=sc.top=100;sc.near=10;sc.far=450;sun.shadow.bias=-.0005;
+SR.add(hemi,sun,sun.target);
+
+const pm=new THREE.PMREMGenerator(R);let envRT,skyT,lastT=-1;
+function sky(t){
+ const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);
+ const L=(a,b)=>new THREE.Color(a).lerp(new THREE.Color(b),t).getStyle();
+ g.addColorStop(0,L('#4f8fd6','#050813'));g.addColorStop(.5,L('#dbe8f2','#222c48'));g.addColorStop(.52,L('#b8b3a3','#10141f'));g.addColorStop(1,L('#8f8a78','#0a0c12'));
+ x.fillStyle=g;x.fillRect(0,0,512,256);
+ const tx=new THREE.CanvasTexture(c);tx.mapping=THREE.EquirectangularReflectionMapping;
+ if(envRT)envRT.dispose();if(skyT)skyT.dispose();
+ envRT=pm.fromEquirectangular(tx);SR.environment=envRT.texture;SR.background=tx;skyT=tx;
+ SR.fog=new THREE.Fog(L('#dbe8f2','#222c48'),260,900);
+}
+function light(){
+ const t=P.time,el=(70-62*t)*Math.PI/180;
+ sun.position.set(80*Math.cos(el),90*Math.sin(el)+15,45*Math.cos(el));sun.target.position.set(0,P.H*.4,0);
+ sun.intensity=1.3*Math.max(0,1-t*1.2);sun.color.set('#fff4e0').lerp(new THREE.Color('#ff9a55'),Math.min(1,t*1.5));
+ hemi.intensity=.9-.65*t;
+}
+
+const cyl=new THREE.CylinderGeometry(.5,.5,1,8),sph=new THREE.SphereGeometry(1,10,8),box=new THREE.BoxGeometry(1,1,1),cone=new THREE.ConeGeometry(1,1,7),UP=new THREE.Vector3(0,1,0),O=new THREE.Object3D(),shared=[cyl,sph,box,cone];
+const GC=new THREE.Group(),GR=new THREE.Group();SC.add(GC);SR.add(GR);
+const clr=g=>{while(g.children.length){const o=g.children.pop();if(o.geometry&&!shared.includes(o.geometry))o.geometry.dispose()}};
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.7,...o});
+const CY=(a,b,h,s=48,e=false)=>new THREE.CylinderGeometry(a,b,h,s,1,e);
+const CYS=(r,h,a,l)=>new THREE.CylinderGeometry(r,r,h,48,1,true,a,l);
+function mk(g,geo,mat,n,cast=true){const m=n?new THREE.InstancedMesh(geo,mat,n):new THREE.Mesh(geo,mat);m.castShadow=cast;m.receiveShadow=true;g.add(m);return m}
+const sm=(g,geo,mat,y=0,c=true)=>{const m=mk(g,geo,mat,0,c);m.position.y=y;return m};
+const pt=(r,a,y)=>new THREE.Vector3(r*Math.cos(a),y,r*Math.sin(a));
+function rods(g,L,mat){
+ const m=mk(g,cyl,mat,L.length);
+ L.forEach(([a,b,d],i)=>{const dir=b.clone().sub(a);O.position.copy(a).add(b).multiplyScalar(.5);O.scale.set(d,dir.length(),d);O.quaternion.setFromUnitVectors(UP,dir.normalize());O.updateMatrix();m.setMatrixAt(i,O.matrix)});
+ m.instanceMatrix.needsUpdate=true;
+}
+function scatter(g,geo,mat,items,cols){
+ const m=mk(g,geo,mat,items.length);
+ items.forEach((it,i)=>{O.rotation.set(0,0,0);O.position.set(it[0],it[1],it[2]);O.scale.set(it[3],it[4],it[5]);O.updateMatrix();m.setMatrixAt(i,O.matrix);m.setColorAt(i,new THREE.Color(cols[it[6]%cols.length]))});
+ m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;
+}
+function metrics(dh){
+ const ca=Math.PI*P.Rc*P.Rc,harv=(ca+P.catch*1e4)*P.rain/1000*.8,cis=Math.PI*P.Rb*P.Rb*P.depth*.7,
+ ang=Math.atan(P.Rw*P.twist*Math.PI/180*P.bias*Math.pow(P.wt,P.bias-1)/dh)*57.3,ov=P.Rc-P.Rp;
+ const a=ang<12?'too vertical, weak in torsion':ang<=40?'efficient diagrid':'flat weave, more bending',o=ov<=6?'modest':ov<=10?'needs a ring truss':'heavy cantilever';
+ $('#met').innerHTML='<p><b>Canopy catchment</b> '+Math.round(ca).toLocaleString()+' m²</p><p><b>Harvest per year</b> '+Math.round(harv).toLocaleString()+' m³</p><p><b>Cistern under plinth</b> '+Math.round(cis).toLocaleString()+' m³ ('+(harv/cis).toFixed(1)+' fills a year)</p><p><b>Water for</b> about '+Math.round(harv/.15/365).toLocaleString()+' people at 150 L a day</p><p><b>Strand angle at waist</b> '+ang.toFixed(0)+'° from vertical: '+a+'</p><p><b>Canopy overhang</b> '+ov.toFixed(1)+' m beyond pavilion: '+o+'</p><p>Indicative only, before engineering.</p>';
+}
+
+function build(){
+ if(lastT!==P.time){sky(P.time);lastT=P.time}
+ light();clr(GC);clr(GR);
+ const H=P.H,hb=.07*H,yP0=.6*H,y1=yP0-.3,yP1=.76*H,yC=.88*H,dh=y1-hb,night=P.time*P.time,tw=P.twist*Math.PI/180,w=P.wt,
+ bam=M(P.bamboo,{roughness:.5}),steel=M('#9aa2a8',{metalness:.7,roughness:.35}),stone=M('#cfc9bb',{roughness:.9}),
+ pink=M('#e9a5ad',{roughness:.45}),pur=M('#b48ac7',{roughness:.5}),grn=M('#ffffff',{roughness:.95}),
+ gl=o=>new THREE.MeshPhysicalMaterial({color:'#cfe6ef',transparent:true,opacity:o,roughness:.05,metalness:.1,side:THREE.DoubleSide,depthWrite:false,envMapIntensity:1.3}),
+ prof=t=>t<w?P.Rw+(P.Rb-P.Rw)*Math.pow((w-t)/w,P.curve):P.Rw+(P.Rs-P.Rw)*Math.pow((t-w)/(1-w),P.curve),
+ tL=.9,yL=hb+dh*tL,rL=prof(tL)+3.2,GN=['#4f8a3f','#6aa24f','#3f7a4a','#8bb55a','#e86f8e'];
+ let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ metrics(dh);
+ // woven shaft
+ const L=[],U=30;
+ for(let k=0;k<P.strands;k++)[1,-1].forEach(d=>{let q=null;for(let u=0;u<=U;u++){const t=u/U,p=pt(prof(t),k/P.strands*6.2832+d*tw*Math.pow(t,P.bias),hb+dh*t);if(q)L.push([q,p,P.dia*(1+P.thick*(1-t))]);q=p}});
+ rods(GR,L,bam);
+ GC.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(L.flatMap(e=>[e[0],e[1]])),new THREE.LineBasicMaterial({color:0x222222,transparent:true,opacity:.4})));
+ for(let j=0;j<P.rings;j++){const t=(j+1)/(P.rings+1),m=sm(GR,new THREE.TorusGeometry(prof(t),P.dia*1.2,8,72),steel,hb+dh*t);m.rotation.x=Math.PI/2}
+ sm(GR,CY(P.core,P.core,yC+2,32),M('#d9dde0',{metalness:.3,roughness:.5}),(yC+2)/2);
+ // concept bowls
+ const bowl=(r1,r0,h,y,c)=>{const cm=M(c,{roughness:.5}),cap=M(new THREE.Color(c).multiplyScalar(.72),{roughness:.5}),m=mk(GC,CY(r1,r0,h,64),[cm,cap,cap]);m.position.y=y;m.castShadow=false};
+ bowl(P.Rc,P.Rc*.4,.1*H,yC+.05*H,'#fcd34d');bowl(P.Rt,P.Rs,yP1-yP0,(yP0+yP1)/2,'#f599a8');bowl(rL,prof(tL),4,yL,'#ab63bf');bowl(P.Rb*1.15,P.Rb*.85,hb+3,(hb+3)/2,'#22bdf2');
+ // base
+ sm(GR,CY(P.Rb*1.03,P.Rb*1.03,hb,64,true),gl(.3),hb/2,false);
+ sm(GR,CY(P.Rb*1.12,P.Rb*1.12,.9,64),M('#c9cdd0',{metalness:.4,roughness:.4}),hb+.2);
+ const cb=[];for(let k=0;k<28;k++){const a=k/28*6.2832;cb.push([pt(P.Rb*1.0,a,.5),pt(P.Rb*1.0,a,hb),.5])}rods(GR,cb,bam);
+ [[2.1,.15],[1.8,.3],[1.5,.5]].forEach(([k,h])=>sm(GR,CY(P.Rb*k,P.Rb*k,h,64),stone,h/2));
+ // lower terrace
+ sm(GR,CY(rL,rL-1.5,1.1,64),pur,yL);sm(GR,CY(rL,rL,1.1,64,true),gl(.3),yL+1.1,false);
+ // pavilion
+ const rg=P.Rp*.97,hg=yP1-yP0-3.6,yg=yP0+2.4+hg/2,A=P.wa*Math.PI/180,B=P.wb*Math.PI/180,t0=P.wrot*Math.PI/180;
+ sm(GR,CY(P.Rp,P.Rs*.95,2.4,64),pink,yP0+1.2);
+ sm(GR,CYS(rg,hg,t0,A),gl(.35),yg,false);sm(GR,CYS(rg,hg,t0+Math.PI,B),gl(.35),yg,false);
+ const pk=M('#e9a5ad',{roughness:.45,side:THREE.DoubleSide});
+ sm(GR,CYS(rg*1.01,hg,t0+A,Math.PI-A),pk,yg);sm(GR,CYS(rg*1.01,hg,t0+Math.PI+B,Math.PI-B),pk,yg);
+ const mu=[];[[t0,A],[t0+Math.PI,B]].forEach(([a0,l])=>{const n=Math.max(2,Math.round(l/.1));for(let k=0;k<=n;k++){const a=a0+l*k/n,x=rg*Math.sin(a),z=rg*Math.cos(a);mu.push([new THREE.Vector3(x,yP0+2.4,z),new THREE.Vector3(x,yP1-1.2,z),.14])}});rods(GR,mu,steel);
+ const rl=sm(GR,new THREE.TorusGeometry(P.Rp*.55,.25,6,72),M('#ffe2a8',{emissive:'#ffd08a',emissiveIntensity:.6+night*3}),yP1-1.5,false);rl.rotation.x=Math.PI/2;
+ // upper terrace
+ sm(GR,CY(P.Rt,P.Rp*.95,1.6,64),pink,yP1-.2);sm(GR,CY(P.Rt,P.Rt,1.1,64,true),gl(.3),yP1+1.15,false);
+ // canopy
+ const SL=[],RF=[];
+ for(let k=0;k<P.struts;k++){const a=k/P.struts*6.2832;[1,-1].forEach(d=>SL.push([pt(P.Rt*.9,a,yP1+.8),pt(P.Rc*.8,a+d*.45,yC+.95),.5]))}
+ for(let k=0;k<P.rafters;k++){const a=k/P.rafters*6.2832;RF.push([pt(P.Rc*.13,a,yC+.1),pt(P.Rc*.99,a,yC+1.3),.28])}
+ rods(GR,SL,bam);rods(GR,RF,bam);
+ [.4,.7,.99].forEach(f=>{const m=sm(GR,new THREE.TorusGeometry(P.Rc*f,.22,6,80),bam,yC+.1+1.4*(f-.13)/.86);m.rotation.x=Math.PI/2});
+ sm(GR,CY(P.Rc,P.Rc*.13,1.7,64,true),M('#c7d0d4',{metalness:.5,roughness:.3,side:THREE.DoubleSide}),yC+1.7);
+ sm(GR,CY(P.Rc,P.Rc,1.2,64,true),M('#e9c46a',{roughness:.5,side:THREE.DoubleSide}),yC+1.9);
+ const gt=sm(GR,new THREE.TorusGeometry(P.Rc,.35,8,90),steel,yC+2.5);gt.rotation.x=Math.PI/2;
+ const rl2=sm(GR,new THREE.TorusGeometry(P.Rc*.62,.18,6,80),M('#ffe2a8',{emissive:'#ffd08a',emissiveIntensity:.5+night*3}),yC+.55,false);rl2.rotation.x=Math.PI/2;
+ for(let k=0;k<3;k++){const a=k*2.094+.5,m=sm(GR,new THREE.ConeGeometry(.6,7,8),steel,yC+6.2);m.position.x=Math.cos(a)*P.Rc*.55;m.position.z=Math.sin(a)*P.Rc*.55}
+ // planting and people
+ const ring=(n,r,y,sz)=>{const a=[];for(let k=0;k<n;k++){const q=k/n*6.2832+rnd()*.1,z=sz*(.6+rnd()*.8);a.push([r*Math.cos(q),y+z*.4,r*Math.sin(q),z,z*.8,z,rnd()<.12?4:Math.floor(rnd()*4)])}return a};
+ if(P.plants)scatter(GR,sph,grn,[...ring(46,rL-.4,yL+1.2,.9),...ring(70,P.Rt*.96,yP1+1.5,.9)],GN);
+ if(P.people){const a=[],add=(n,r0,r1,y)=>{for(let k=0;k<n;k++){const q=rnd()*6.2832,r=r0+rnd()*(r1-r0);a.push([r*Math.cos(q),y+.85,r*Math.sin(q),.5,1.7,.5,Math.floor(rnd()*5)])}};add(40,P.Rb*1.15,P.Rb*2,.4);add(14,P.Rt*.75,P.Rt*.94,yP1+.6);add(10,rL-1.8,rL-.6,yL+.55);scatter(GR,cyl,M('#ffffff'),a,['#d94f4f','#3d6fb5','#e0b43c','#454545','#f2f2f2'])}
+ // hill, city, mountains
+ const tr0=Math.max(70,P.Rb*2.6);
+ sm(GR,CY(tr0,tr0+80,16,64),M('#6f8d58',{roughness:1}),-8,false);
+ sm(GR,CY(900,900,.2,48),M('#7d8f6a',{roughness:1}),-16.1,false);
+ if(P.city){const it=[];for(let k=0;k<170;k++){const a=rnd()*6.2832,r=200+rnd()*330,h=8+rnd()*50*(1-r/700),wd=8+rnd()*18;it.push([r*Math.cos(a),-16+h/2,r*Math.sin(a),wd,h,wd*(.7+rnd()*.6),Math.floor(rnd()*4)])}scatter(GR,box,M('#ffffff',{roughness:.9}),it,['#b7bfc8','#9fa9b6','#c9c2b5','#a7b3b0'])}
+ {const it=[];for(let k=0;k<9;k++){const a=k/9*6.2832+rnd()*.3,r=600+rnd()*80,rr=110+rnd()*70,h=70+rnd()*60;it.push([r*Math.cos(a),-16+h/2,r*Math.sin(a),rr,h,rr,k%2])}scatter(GR,cone,M('#ffffff',{roughness:1}),it,['#5f7f68','#6d8a72'])}
+ if(P.plants){const tr=[],lf=[];for(let k=0;k<34;k++){const a=k/34*6.2832+rnd()*.2,r=Math.min(P.Rb*(2.25+rnd()),tr0-4),h=5+rnd()*4,x=r*Math.cos(a),z=r*Math.sin(a),f=2.5+rnd()*1.8;tr.push([x,h/2,z,.7,h,.7,0]);lf.push([x,h+f*.5,z,f,f*1.1,f,Math.floor(rnd()*4)])}scatter(GR,cyl,M('#ffffff'),tr,['#6b5a44']);scatter(GR,sph,grn,lf,GN)}
+}
+
+let th=.8,ph=1.3,dist=150,drag=false,pd=0;const tgt=new THREE.Vector3(),ptrs=new Map();
+function place(c){
+ tgt.set(0,P.H*.5,0);const d=dist*Math.max(1,1.15/c.aspect);
+ c.position.set(d*Math.sin(ph)*Math.sin(th),tgt.y+d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));c.lookAt(tgt);
+}
+const el=R.domElement;
+el.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,e);el.setPointerCapture(e.pointerId);drag=true;pd=0});
+el.addEventListener('pointerup',e=>{ptrs.delete(e.pointerId);if(!ptrs.size)drag=false});
+el.addEventListener('pointermove',e=>{
+ const o=ptrs.get(e.pointerId);if(!o)return;
+ if(ptrs.size==1){th-=(e.clientX-o.clientX)*.007;ph=Math.min(1.55,Math.max(.15,ph-(e.clientY-o.clientY)*.006))}
+ ptrs.set(e.pointerId,e);
+ if(ptrs.size==2){const [a,b]=[...ptrs.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pd)dist=Math.min(450,Math.max(30,dist*pd/d));pd=d}
+});
+el.addEventListener('wheel',e=>{e.preventDefault();dist=Math.min(450,Math.max(30,dist*(1+e.deltaY*.001)))},{passive:false});
+new ResizeObserver(()=>R.setSize(v.clientWidth,v.clientHeight,false)).observe(v);
+const mq=matchMedia('(prefers-color-scheme: dark)');
+(function loop(){
+ if(P.spin&&!drag)th+=.003;
+ SC.background.set(mq.matches?'#1e2521':'#f3efe6');
+ const b=v.getBoundingClientRect();R.setScissorTest(true);
+ [[$('#pc'),SC,cC],[$('#pr'),SR,cR]].forEach(([p,s,c])=>{
+  const r=p.getBoundingClientRect(),x=r.left-b.left,y=b.bottom-r.bottom;
+  R.setViewport(x,y,r.width,r.height);R.setScissor(x,y,r.width,r.height);
+  c.aspect=r.width/r.height;c.updateProjectionMatrix();place(c);R.render(s,c);
+ });
+ requestAnimationFrame(loop);
+})();
+ui();build();
+</script></body></html>
